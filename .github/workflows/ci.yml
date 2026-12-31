@@ -14,6 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check app.js
-      - run: node --test
-
+      - name: Validate JavaScript syntax and tests
+        run: npm run check
+      - name: Validate project configuration
+        run: |
+          node -e "JSON.parse(require('node:fs').readFileSync('package.json', 'utf8'))"
+          if [ -f vercel.json ]; then node -e "JSON.parse(require('node:fs').readFileSync('vercel.json', 'utf8'))"; fi
